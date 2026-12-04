@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>교과서 대조 · 교사용</title>
+<style>
+:root{--ink:#0f172a;--mist:#475569;--line:#cbd5e1;--bg:#f1f5f9;--panel:#fff;--navy:#1e3a8a;--teal:#0f766e;--orange:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;word-break:keep-all}
+header{background:var(--navy);color:#fff;padding:18px 20px 14px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;font-size:14px;opacity:.92}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 16px 60px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.lab{font-weight:800;font-size:14px;color:var(--mist);min-width:92px}
+button.pick{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+button.pick[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+button.pick:focus-visible,button.supp:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.unit{background:var(--panel);border:2px solid var(--line);border-radius:16px;margin:18px 0;padding:14px 16px}
+.unit h2{margin:0 0 4px;font-size:20px}
+.order{margin:6px 0 10px;padding:8px 12px;border-left:5px solid #94a3b8;background:#f8fafc;font-size:14px;color:#334155}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#e2e8f0;font-size:14px}
+td.sub b{display:block;font-size:16px}
+td.sub .lk{font-size:13px;margin-top:4px}
+td.sub .lk a{color:var(--teal);font-weight:700;margin-right:8px}
+.fit{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:800;font-size:13px}
+.f-같음{background:#dcfce7;color:#166534}.f-일부{background:#fef3c7;color:#92400e}.f-없음{background:#fee2e2;color:#991b1b}.f-확인불가{background:#e2e8f0;color:#475569}
+.pg{font-weight:800;white-space:nowrap}
+.note{color:var(--mist);font-size:14px;margin-top:3px}
+ul.mini{margin:4px 0 0;padding-left:18px;font-size:14px}
+.tag{font-weight:800;font-size:13px}
+.t-term{color:#1d4ed8}.t-deep{color:#b91c1c}.t-only{color:#6d28d9}
+button.supp{margin-top:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:0;background:var(--orange);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.base{padding:10px 14px;background:#ecfeff;border:2px solid #67e8f9;border-radius:12px;font-weight:700;margin:10px 0}
+.books{font-size:14px}
+.books td,.books th{padding:6px 8px}
+#ov{position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+#ov[hidden]{display:none}
+#ov .box{background:#fff;border-radius:18px;max-width:1150px;width:100%;max-height:94vh;overflow:auto;padding:26px 32px 30px;position:relative;font-size:22px;line-height:1.6}
+#ov h2{margin:0 52px 6px 0;font-size:32px}
+#ov h3{color:var(--orange);font-size:22px;margin:18px 0 6px}
+#ov .goal{color:var(--navy);font-weight:800}
+#ov .x{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:#1e293b;color:#fff;font-size:28px;cursor:pointer}
+#ov details{margin-top:6px}
+#ov .ans{color:var(--teal);font-weight:700}
+#ov .small{font-size:16px;color:var(--mist)}
+@media (max-width:760px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;border-bottom:1px solid var(--line)}tr{border:2px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}#ov .box{font-size:18px;padding:18px}#ov h2{font-size:24px}}
+@media print{.bar,button.supp,#ov{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 교과서 대조 · 교사용</h1>
+  <p>과학 수업 허브(비상교육 순서)의 소단원이 다른 출판사 교과서 어디에 있는지, 무엇이 다른지 정리했습니다. 학생 화면과 따로 둔 교사용 사이트입니다. 교과서 본문·그림은 옮기지 않았습니다.</p>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <div class="row" role="group" aria-label="우리 학교 교과서"><span class="lab">우리 학교 교과서</span><span id="pubs"></span></div>
+    <div class="row" role="group" aria-label="과목"><span class="lab">과목</span><span id="subjs"></span></div>
+  </div>
+  <div id="main" aria-live="polite"></div>
+  <details style="margin-top:28px"><summary style="font-weight:800;cursor:pointer;min-height:44px">대조에 쓴 교과서 (전권·견본 여부)</summary><div id="books"></div></details>
+  <p class="note" id="ver"></p>
+</div>
+<div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov-t"><div class="box" tabindex="-1"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
